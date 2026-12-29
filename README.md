@@ -42,3 +42,19 @@ CI (`.github/workflows/ci.yml`) runs `npm run check` on every push and pull requ
 
 - The Content-Security-Policy allows only same-origin scripts and styles, and blocks framing.
 - No secrets belong in this repository. Anything prefixed `VITE_` is public in the browser bundle.
+
+## Contact form
+
+The form posts to `api/contact.js`, a Vercel serverless function. It validates input, drops messages that fill the hidden honeypot field, and rate-limits each IP address to five messages per minute.
+
+To deliver messages, set these in Vercel's project settings (Environment Variables):
+
+- `RESEND_API_KEY`: API key from [Resend](https://resend.com)
+- `CONTACT_TO_EMAIL`: where messages should go
+- `CONTACT_FROM_EMAIL` (optional): a sender address on a domain you've verified in Resend
+
+Without them, the form shows a "not configured yet" message instead of failing silently.
+
+## Theme
+
+The site follows the system light or dark preference on first visit. The toggle in the header saves the choice in `localStorage`.

@@ -9,6 +9,6 @@ export default defineConfig({
     reportCompressedSize: true,
   },
   test: {
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "api/**/*.test.ts"],
   },
 });
